@@ -22,6 +22,30 @@ geen server, database of build-tool nodig. Geschikt voor GitHub Pages en ook lok
 - Is de levensduur volgens fabrikant verstreken, dan kan het middel niet worden goedgekeurd.
 - Certificaat en sticker zijn alleen beschikbaar voor afgeronde keuringen; concepten krijgen een watermerk.
 
+## QR-code en controlepagina
+
+De QR-code op sticker en certificaat opent `v.html`, de controlepagina, met registratienummer, middel, serienummer,
+oordeel en datums. Die gegevens zitten in de link zelf; er is geen server of database nodig.
+
+- Staat het systeem online, dan wordt het webadres automatisch herkend. Lokaal geopend (dubbelklik) is er geen
+  webadres: vul het dan in bij **Instellingen → QR-code en controlepagina**, anders bevat de QR-code alleen tekst.
+- Stickers die al zijn afgedrukt blijven verwijzen naar het adres van dat moment. Verander het webadres dus niet meer
+  nadat er stickers zijn uitgegeven.
+- De controlepagina toont wat in de QR-code staat. Het keuringsregister blijft leidend; de pagina vermeldt dat ook.
+
+## Ondertekenen
+
+Bij elke keuring staat een blok **Ondertekening** met twee tekenvelden: keurmeester en opdrachtgever (voor ontvangst).
+Tekenen kan met vinger, pen of muis. Laat de keurmeester het vak leeg, dan wordt de standaardhandtekening uit
+Instellingen gebruikt. Dit is een getekende (gewone elektronische) handtekening, geen gekwalificeerde digitale
+handtekening met certificaat.
+
+## Engels
+
+Met de knop **EN / NL** rechtsboven schakelt u het scherm én de documenten om. Rapport, certificaat, sticker, Word,
+Excel en de controlepagina volgen de gekozen taal. In het Engels worden de resultaatcodes P (pass), O (observation),
+TC (to check) en F (fail). Vertalingen staan in `lang.js`.
+
 ## Online zetten met GitHub Pages
 
 1. Maak op GitHub een nieuwe repository aan, bijvoorbeeld `northguard-keuringen`.
@@ -83,6 +107,8 @@ van de fabrikant blijft leidend voor inspectiecriteria, levensduur en revisieter
 | `app.js` | Formulier, register, normen, instellingen |
 | `data.js` | Normen, soorten middelen en controlepunten |
 | `export.js` | PDF, Word, Excel, certificaat en sticker |
+| `lang.js` | Engelse vertaling van scherm en documenten |
+| `v.html` | Controlepagina die de QR-code opent |
 | `assets.js`, `shield-inspection.png`, `favicon.png` | Logo |
 | `vendor-*.js` | Bibliotheken: jsPDF, jsPDF-AutoTable, docx, ExcelJS, qrcode-generator (MIT-licenties) |
 | `*.woff2` | Lettertypen Barlow Condensed, Source Sans 3, JetBrains Mono (SIL OFL) |

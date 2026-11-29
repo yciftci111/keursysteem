@@ -191,3 +191,16 @@ table.plain input[type=text] { min-height: 34px; padding: 5px 8px; }
 table.reg td.mono, table.reg td.nw { white-space: nowrap; }
 table.reg td .actions { flex-wrap: nowrap; }
 @media (max-width: 860px) { .actionbar { position: static; } }
+
+/* taalknop */
+.tabs .lang { font: 500 .8rem/1 var(--f-mono); letter-spacing: .04em; border: 1px solid #5A6A72; border-radius: 3px; padding: 8px 10px; margin: 0 0 0 10px; align-self: center; color: #fff; }
+.tabs .lang:hover { background: var(--slate); }
+
+/* ondertekening */
+.sigcols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.sigcols h3 { margin-bottom: 8px; }
+.sigcols .sigpad { max-width: none; height: 160px; }
+.sigcols .actions { margin: 10px 0; }
+.sigpad.locked { cursor: default; border-style: solid; background: var(--paper); }
+.small { font-size: .85rem; }
+@media (max-width: 860px) { .sigcols { grid-template-columns: 1fr; } }

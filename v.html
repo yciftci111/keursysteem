@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Northguard Inspection – Keuringscontrole</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141B1F">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="app.css">
+<style>
+  main { max-width: 560px; }
+  .vcard { background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); }
+  .vtop { padding: 22px 22px 20px; color: #fff; background: var(--steel); }
+  .vtop.ok { background: var(--acc); } .vtop.nok { background: var(--red); } .vtop.warn { background: #A8720A; }
+  .vtop b { display: block; font: 700 2.4rem/1 var(--f-display); letter-spacing: .06em; text-transform: uppercase; }
+  .vtop span { display: block; margin-top: 8px; font-size: 1.02rem; }
+  .vcard dl { margin: 0; padding: 8px 22px 14px; display: grid; grid-template-columns: auto 1fr; gap: 0 18px; }
+  .vcard dt, .vcard dd { padding: 10px 0; border-bottom: 1px solid var(--line); margin: 0; }
+  .vcard dt { color: var(--steel); font-size: .92rem; } .vcard dd { font-weight: 600; overflow-wrap: anywhere; }
+  .vnote { padding: 0 22px 20px; font-size: .88rem; color: var(--steel); }
+  .vnote a { color: var(--acc); font-weight: 600; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <span class="brand"><img src="shield-inspection.png" alt="" width="41" height="44"><span class="brand-name">Northguard<small>Inspection</small></span></span>
+  </div>
+</header>
+<main class="wrap" id="main"></main>
+<script>
+/* Controlepagina: toont de keuringsgegevens die in de QR-code van sticker of certificaat zijn opgenomen.
+   De gegevens staan in het deel van het adres na het #-teken en worden niet naar een server gestuurd. */
+(function () {
+  'use strict';
+  var TYPES = { nl: ['Harnasgordel', 'Vanglijn met schokdemper', 'Positioneringslijn', 'Valstopapparaat met automatische lijnspanner', 'Meelopend valstopapparaat', 'Connector', 'Mobiele ankervoorziening'],
+                en: ['Full body harness', 'Energy-absorbing lanyard', 'Work positioning lanyard', 'Retractable type fall arrester', 'Guided type fall arrester', 'Connector', 'Portable anchor device'] };
+  var S = {
+    nl: { title: 'Keuringscontrole', ok: 'Goedgekeurd', okSub: 'Geschikt voor gebruik. Opnieuw keuren vóór {0}.', exp: 'Keuring verlopen', expSub: 'De keuring was geldig tot {0}. Niet gebruiken tot het middel opnieuw is gekeurd.',
+          nok: 'Afgekeurd', nokSub: 'Niet gebruiken. Dit middel moet buiten gebruik worden gesteld.', open: 'Nog niet beoordeeld', draft: 'Concept, nog niet afgerond',
+          reg: 'Registratienr.', type: 'Soort middel', obj: 'Merk / model', sn: 'Serienummer', insp: 'Gekeurd op', next: 'Volgende keuring vóór',
+          note: 'Deze pagina toont de gegevens uit de QR-code. Het keuringsregister van Northguard Inspection is leidend. Controleer of serienummer en registratienummer overeenkomen met het middel en neem bij twijfel contact op:',
+          none: 'Geen keuringsgegevens gevonden', noneSub: 'Scan de QR-code op de keuringssticker of het certificaat opnieuw.', check: 'Controleer het middel vóór elk gebruik.' },
+    en: { title: 'Inspection check', ok: 'Passed', okSub: 'Fit for use. Re-inspect before {0}.', exp: 'Inspection expired', expSub: 'The inspection was valid until {0}. Do not use until the equipment has been re-inspected.',
+          nok: 'Failed', nokSub: 'Do not use. This equipment must be withdrawn from service.', open: 'Not yet assessed', draft: 'Draft, not finalised',
+          reg: 'Reg. no.', type: 'Type of equipment', obj: 'Brand / model', sn: 'Serial number', insp: 'Inspected', next: 'Next inspection before',
+          note: 'This page shows the data contained in the QR code. The Northguard Inspection register is authoritative. Check that the serial and registration number match the equipment and contact us in case of doubt:',
+          none: 'No inspection data found', noneSub: 'Scan the QR code on the inspection label or certificate again.', check: 'Check the equipment before each use.' }
+  };
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function render() {
+    var p = location.hash.replace(/^#/, '').split('~').map(function (x) { try { return decodeURIComponent(x); } catch (e) { return x; } });
+    var lang = p[9] === 'e' ? 'en' : 'nl', t = S[lang], main = document.getElementById('main');
+    document.documentElement.lang = lang; document.title = 'Northguard Inspection – ' + t.title;
+    function date(s) { if (!/^\d{6}$/.test(s || '')) return ''; return lang === 'en' ? s.slice(4) + ' ' + MON[+s.slice(2, 4) - 1] + ' 20' + s.slice(0, 2) : s.slice(4) + '-' + s.slice(2, 4) + '-20' + s.slice(0, 2); }
+    if (p[0] !== '1' || !p[1]) { main.innerHTML = '<div class="vcard"><div class="vtop"><b>' + t.none + '</b><span>' + t.noneSub + '</span></div></div>'; return; }
+    var now = new Date(), today = String(now.getFullYear()).slice(2) + ('0' + (now.getMonth() + 1)).slice(-2) + ('0' + now.getDate()).slice(-2);
+    var cls, head, sub;
+    if (p[10] === 'c') { cls = ''; head = t.draft; sub = ''; }
+    else if (p[6] === '0') { cls = 'nok'; head = t.nok; sub = t.nokSub; }
+    else if (p[6] === '1' && p[8] && p[8] < today) { cls = 'warn'; head = t.exp; sub = t.expSub.replace('{0}', date(p[8])); }
+    else if (p[6] === '1') { cls = 'ok'; head = t.ok; sub = t.okSub.replace('{0}', date(p[8])); }
+    else { cls = ''; head = t.open; sub = ''; }
+    var rows = [[t.reg, p[1]], [t.type, TYPES[lang][+p[2]] || ''], [t.obj, [p[3], p[4]].filter(Boolean).join(' ')], [t.sn, p[5]], [t.insp, date(p[7])]];
+    if (p[6] === '1') rows.push([t.next, date(p[8])]);
+    main.innerHTML = '<span class="eyebrow">' + t.title + '</span><div class="vcard"><div class="vtop ' + cls + '"><b>' + head + '</b><span>' + sub + '</span></div><dl>' +
+      rows.filter(function (r) { return r[1]; }).map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
+      '<p class="vnote">' + (cls === 'ok' ? t.check + ' ' : '') + t.note + ' <a href="tel:+31103138910">+31 10 313 89 10</a> · <a href="mailto:info@northguardbv.nl">info@northguardbv.nl</a></p></div>';
+  }
+  window.addEventListener('hashchange', render); render();
+})();
+</script>
+</body>
+</html>
