@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Northguard Inspection – Keuringssysteem valbeveiliging</title>
+<meta name="description" content="Keuringssysteem van Northguard Inspection B.V. voor harnasgordels, lijnen en valstopapparaten.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141B1F">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#" data-view="form" aria-label="Northguard Inspection – keuringssysteem">
+      <img src="shield-inspection.png" alt="" width="41" height="44">
+      <span class="brand-name">Northguard<small>Inspection</small></span>
+    </a>
+    <nav class="tabs" aria-label="Hoofdmenu">
+      <button type="button" data-view="form" aria-current="page">Keuring</button>
+      <button type="button" data-view="register">Register <span class="count" id="regCount"></span></button>
+      <button type="button" data-view="norms">Normen</button>
+      <button type="button" data-view="settings">Instellingen</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <section id="view-form"></section>
+  <section id="view-register" hidden></section>
+  <section id="view-norms" hidden></section>
+  <section id="view-settings" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span id="footOrg"></span>
+    <span>Gegevens worden lokaal in deze browser bewaard. Maak regelmatig een back-up via Instellingen.</span>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets.js"></script>
+<script src="data.js"></script>
+<script src="vendor-qrcode.js"></script>
+<script src="vendor-jspdf.min.js"></script>
+<script src="vendor-autotable.min.js"></script>
+<script src="vendor-docx.js"></script>
+<script src="vendor-exceljs.min.js"></script>
+<script src="export.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
